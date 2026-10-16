@@ -1,0 +1,19 @@
+.catalogo__titulo {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  margin-bottom: 1.75rem;
+}
+
+.catalogo__grilla {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  gap: 1.5rem;
+}
+
+.catalogo__estado {
+  color: var(--tinta-suave);
+}
+
+.catalogo__estado--error {
+  color: #a32424;
+  font-weight: 600;
+}

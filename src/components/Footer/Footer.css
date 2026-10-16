@@ -1,0 +1,76 @@
+.footer {
+  background: var(--verde-oscuro);
+  color: #dbe8e0;
+  padding: 3rem 1.25rem 1.5rem;
+}
+
+.footer__inner {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 2.5rem;
+  max-width: 1120px;
+  margin: 0 auto;
+}
+
+@media (min-width: 900px) {
+  .footer__inner {
+    grid-template-columns: 1fr 1.6fr;
+  }
+}
+
+.footer h2 {
+  color: #ffffff;
+  font-size: 1.4rem;
+  margin-bottom: 0.75rem;
+}
+
+.footer p,
+.footer address {
+  margin: 0 0 0.75rem;
+  font-style: normal;
+  max-width: 52ch;
+}
+
+.footer__cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+  gap: 1rem;
+}
+
+.footer__legal {
+  max-width: 1120px;
+  margin: 2.5rem auto 0;
+  padding-top: 1.25rem;
+  border-top: 1px solid rgba(255, 255, 255, 0.15);
+  font-size: 0.9rem;
+  color: #a9c2b4;
+}
+
+.team-card {
+  background: rgba(255, 255, 255, 0.07);
+  border: 1px solid rgba(255, 255, 255, 0.14);
+  border-radius: 12px;
+  padding: 1.1rem;
+  text-align: center;
+}
+
+.team-card__foto {
+  display: block;
+  width: 110px;
+  height: 110px;
+  margin: 0 auto 0.75rem;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid rgba(255, 255, 255, 0.25);
+}
+
+.team-card__name {
+  color: #ffffff;
+  font-size: 1.05rem;
+}
+
+.team-card__role {
+  margin: 0.2rem 0 0;
+  font-size: 0.9rem;
+  color: #b9d0c3;
+}

@@ -1,0 +1,20 @@
+.header {
+  background: var(--verde-hoja);
+  color: #ffffff;
+  padding: 2.5rem 1.25rem 2rem;
+  text-align: center;
+}
+
+.header__brand {
+  font-family: var(--fuente-titulos);
+  font-weight: 800;
+  font-size: clamp(2.25rem, 7vw, 3.75rem);
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.header__tagline {
+  margin: 0.5rem auto 0;
+  max-width: 46ch;
+  color: #d3e6da;
+}

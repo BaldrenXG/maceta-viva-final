@@ -1,0 +1,47 @@
+.item {
+  display: flex;
+  flex-direction: column;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+  overflow: hidden;
+}
+
+.item__imagen {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+}
+
+.item__cuerpo {
+  display: flex;
+  flex-direction: column;
+  flex: 1;
+  padding: 1rem 1.1rem 1.25rem;
+}
+
+.item__categoria {
+  margin: 0;
+  font-size: 0.85rem;
+  color: var(--tinta-suave);
+}
+
+.item__nombre {
+  font-size: 1.25rem;
+  margin: 0.15rem 0 0.4rem;
+}
+
+.item__descripcion {
+  margin: 0 0 1rem;
+  color: var(--tinta-suave);
+  font-size: 0.95rem;
+}
+
+.item__precio {
+  margin: auto 0 0;
+  font-family: var(--fuente-titulos);
+  font-weight: 700;
+  font-size: 1.35rem;
+  color: var(--acento);
+}

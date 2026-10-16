@@ -1,0 +1,37 @@
+:root {
+  --verde-hoja: #1f5c43;
+  --verde-oscuro: #14382a;
+  --fondo: #f1f4ee;
+  --superficie: #ffffff;
+  --tinta: #1d2a24;
+  --tinta-suave: #54635b;
+  --acento: #2f4bdb;
+  --borde: #d5ddd4;
+
+  --fuente-titulos: 'Bricolage Grotesque', system-ui, sans-serif;
+  --fuente-texto: 'Public Sans', system-ui, sans-serif;
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+body {
+  margin: 0;
+  background: var(--fondo);
+  color: var(--tinta);
+  font-family: var(--fuente-texto);
+  font-size: 1rem;
+  line-height: 1.6;
+}
+
+h1, h2, h3 {
+  font-family: var(--fuente-titulos);
+  line-height: 1.15;
+  margin: 0;
+}
+
+a { color: inherit; }
+
+a:focus-visible {
+  outline: 3px solid var(--acento);
+  outline-offset: 3px;
+}
