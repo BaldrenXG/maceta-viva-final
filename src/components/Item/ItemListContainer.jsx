@@ -3,7 +3,7 @@ import Item from './Item'
 import FormularioProducto from './FormularioProducto'
 import './ItemListContainer.css'
 
-function ItemListContainer({ titulo }) {
+function ItemListContainer({ titulo, onAgregar }) {
   const [productos, setProductos] = useState([])
   const [cargando, setCargando] = useState(true)
   const [error, setError] = useState(null)
@@ -42,12 +42,14 @@ function ItemListContainer({ titulo }) {
             {productos.map((producto) => (
               <Item
                 key={producto.id}
+                id={producto.id}
                 nombre={producto.nombre}
                 categoria={producto.categoria}
                 descripcion={producto.descripcion}
                 precio={producto.precio}
-                imagen={producto.imagen}
                 stock={producto.stock}
+                imagen={producto.imagen}
+                onAgregar={onAgregar}
               />
             ))}
           </div>

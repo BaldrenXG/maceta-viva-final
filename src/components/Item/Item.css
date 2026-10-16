@@ -45,3 +45,67 @@
   font-size: 1.35rem;
   color: var(--acento);
 }
+
+.item__stock {
+  margin: 0.25rem 0 0.75rem;
+  font-size: 0.9rem;
+  color: var(--tinta-suave);
+}
+
+.item__cantidad {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.item__cantidad button {
+  width: 32px;
+  height: 32px;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: var(--superficie);
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.item__cantidad button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.item__cantidad span {
+  min-width: 2ch;
+  text-align: center;
+  font-weight: 600;
+}
+
+.item__agregar {
+  padding: 0.6rem 1rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--acento);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.item__agregar:hover:not(:disabled) {
+  filter: brightness(1.1);
+}
+
+.item__agregar:disabled {
+  background: var(--borde);
+  color: var(--tinta-suave);
+  cursor: not-allowed;
+}
+
+.item__mensaje {
+  margin: 0.6rem 0 0;
+  font-size: 0.9rem;
+  color: var(--verde-hoja);
+  font-weight: 600;
+  text-align: center;
+}
