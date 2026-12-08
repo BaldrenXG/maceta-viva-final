@@ -17,7 +17,7 @@ function App() {
         <Route path="/carrito" element={<Cart />} />
         <Route path="/nosotros" element={<Nosotros />} />
         <Route path="/login" element={<Login />} />
-        <Route path="/gestion" element={<ProtectedRoute><Gestion /></ProtectedRoute>} />
+        <Route path="/gestion" element={<ProtectedRoute soloAdmin><Gestion /></ProtectedRoute>} />
         <Route path="/perfil" element={<ProtectedRoute><Perfil /></ProtectedRoute>} />
         <Route path="*" element={<p className="estado">Página no encontrada.</p>} />
       </Routes>

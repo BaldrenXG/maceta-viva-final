@@ -7,7 +7,7 @@ import './Layout.css'
 
 function Layout({ children }) {
   const { cantidadTotal } = useCarrito()
-  const { usuario } = useAuth()
+  const { usuario, esAdmin } = useAuth()
 
   return (
     <div className="layout">
@@ -21,7 +21,7 @@ function Layout({ children }) {
           <li><NavLink to="/carrito">Carrito ({cantidadTotal})</NavLink></li>
           {usuario ? (
             <>
-              <li><NavLink to="/gestion">Gestión</NavLink></li>
+              {esAdmin && <li><NavLink to="/gestion">Gestión</NavLink></li>}
               <li><NavLink to="/perfil">Perfil</NavLink></li>
             </>
           ) : (

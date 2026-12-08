@@ -22,7 +22,7 @@ function Login() {
   const [error, setError] = useState('')
   const [enviando, setEnviando] = useState(false)
 
-  const destino = location.state?.desde || '/gestion'
+  const destino = location.state?.desde || '/perfil'
 
   if (usuario) return <Navigate to={destino} replace />
 
