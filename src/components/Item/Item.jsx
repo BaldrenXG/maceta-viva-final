@@ -1,7 +1,9 @@
 import { useState } from 'react'
+import { useCarrito } from '../../context/CarritoContext'
 import './Item.css'
 
-function Item({ id, nombre, categoria, descripcion, precio, imagen, stock, onAgregar }) {
+function Item({ id, nombre, categoria, descripcion, precio, imagen, stock, oferta }) {
+  const { agregarAlCarrito } = useCarrito()
   const [cantidad, setCantidad] = useState(1)
   const [mensaje, setMensaje] = useState('')
 
@@ -20,16 +22,19 @@ function Item({ id, nombre, categoria, descripcion, precio, imagen, stock, onAgr
   }
 
   const handleAgregar = () => {
-  onAgregar({ id, nombre, precio, imagen, stock, cantidad })
-  setMensaje(`Agregaste ${cantidad} al carrito`)
-  setCantidad(1)
+    agregarAlCarrito({ id, nombre, precio, imagen, stock, cantidad })
+    setMensaje(`Agregaste ${cantidad} al carrito`)
+    setCantidad(1)
   }
 
   return (
     <article className="item">
       <img className="item__imagen" src={imagen} alt={nombre} loading="lazy" />
       <div className="item__cuerpo">
-        <p className="item__categoria">{categoria}</p>
+        <p className="item__categoria">
+          {categoria}
+          {oferta && <span className="item__oferta">Oferta</span>}
+        </p>
         <h2 className="item__nombre">{nombre}</h2>
         <p className="item__descripcion">{descripcion}</p>
         <p className="item__precio">{precioFormateado}</p>

@@ -1,0 +1,67 @@
+.cupones {
+  margin-top: 3rem;
+  padding: 1.5rem;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 14px;
+}
+
+.cupones__form {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  gap: 1rem;
+  margin-bottom: 1rem;
+}
+
+.cupones__form label {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+  font-weight: 500;
+  font-size: 0.95rem;
+}
+
+.cupones__form input {
+  padding: 0.55rem 0.7rem;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  font: inherit;
+}
+
+.cupones__form button {
+  padding: 0.6rem 1rem;
+  border: 0;
+  border-radius: 8px;
+  background: var(--acento);
+  color: #fff;
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.cupones__lista {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.cupones__lista li {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.5rem 0;
+  border-bottom: 1px solid var(--borde);
+}
+
+.cupones__lista button {
+  margin-left: auto;
+  padding: 0.3rem 0.7rem;
+  border: 1px solid #a32424;
+  border-radius: 8px;
+  background: transparent;
+  color: #a32424;
+  font: inherit;
+  cursor: pointer;
+}

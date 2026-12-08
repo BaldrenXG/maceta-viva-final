@@ -1,10 +1,10 @@
 [
-  { "id": 1, "nombre": "Monstera Deliciosa", "categoria": "Interior", "descripcion": "Hojas grandes con cortes naturales. Prefiere luz indirecta.", "precio": 18500, "stock": 6, "imagen":"/Images/Products/monstera-deliciosa.jpeg"},
-  { "id": 2, "nombre": "Potus", "categoria": "Interior", "descripcion": "Colgante, muy resistente y fácil de cuidar para principiantes.", "precio": 7200, "stock": 7, "imagen":"/Images/Products/potus.jpg"},
-  { "id": 3, "nombre": "Cactus Cabeza de Viejo", "categoria": "Suculentas", "descripcion": "Cubierto de pelos blancos. Casi no necesita riego.", "precio": 9400, "stock": 10, "imagen":"/Images/Products/cactus-viejo.jpeg"},
-  { "id": 4, "nombre": "Echeveria", "categoria": "Suculentas", "descripcion": "Roseta de hojas carnosas. Ideal para ventanas con sol.", "precio": 5800, "stock": 11, "imagen":"/Images/Products/echeveria.jpg"},
-  { "id": 5, "nombre": "Lavanda", "categoria": "Aromáticas", "descripcion": "Flores violetas y perfume intenso. Va en exterior con sol directo.", "precio": 6900, "stock": 16, "imagen":"/Images/Products/lavanda.jpg"},
-  { "id": 6, "nombre": "Albahaca", "categoria": "Aromáticas", "descripcion": "Para tener fresca en la cocina. Regar cuando la tierra se seque.", "precio": 3500, "stock": 17, "imagen":"/Images/Products/albahaca.jpg"},
-  { "id": 7, "nombre": "Ficus Lyrata", "categoria": "Interior", "descripcion": "Hojas en forma de violín. Un ejemplar para destacar en el living.", "precio": 32000, "stock": 4, "imagen":"/Images/Products/ficus-lyrata.jpg"},
-  { "id": 8, "nombre": "Maceta de cerámica N°3", "categoria": "Macetas", "descripcion": "Esmaltada, con plato y orificio de drenaje. 18 cm de diámetro.", "precio": 8900, "stock": 25, "imagen":"/Images/Products/maceta.jpg"}
+  {"nombre":"Monstera Deliciosa","categoria":"Interior","descripcion":"Hojas grandes con cortes naturales. Prefiere luz indirecta.","precio":18500,"stock":6,"imagen":"/Images/Products/monstera-deliciosa.jpeg","oferta":false},
+  {"nombre":"Potus","categoria":"Interior","descripcion":"Colgante, muy resistente y fácil de cuidar para principiantes.","precio":7200,"stock":7,"imagen":"/Images/Products/potus.jpg","oferta":true},
+  {"nombre":"Cactus Cabeza de Viejo","categoria":"Suculentas","descripcion":"Cubierto de pelos blancos. Casi no necesita riego.","precio":9400,"stock":10,"imagen":"/Images/Products/cactus-viejo.jpeg","oferta":false},
+  {"nombre":"Echeveria","categoria":"Suculentas","descripcion":"Roseta de hojas carnosas. Ideal para ventanas con sol.","precio":5800,"stock":11,"imagen":"/Images/Products/echeveria.jpg","oferta":true},
+  {"nombre":"Lavanda","categoria":"Aromáticas","descripcion":"Flores violetas y perfume intenso. Va en exterior con sol directo.","precio":6900,"stock":16,"imagen":"/Images/Products/lavanda.jpg","oferta":false},
+  {"nombre":"Albahaca","categoria":"Aromáticas","descripcion":"Para tener fresca en la cocina. Regar cuando la tierra se seque.","precio":3500,"stock":17,"imagen":"/Images/Products/albahaca.jpg","oferta":true},
+  {"nombre":"Ficus Lyrata","categoria":"Interior","descripcion":"Hojas en forma de violín. Un ejemplar para destacar en el living.","precio":32000,"stock":4,"imagen":"/Images/Products/ficus-lyrata.jpg","oferta":false},
+  {"nombre":"Maceta de cerámica N°3","categoria":"Macetas","descripcion":"Esmaltada, con plato y orificio de drenaje. 18 cm de diámetro.","precio":8900,"stock":25,"imagen":"/Images/Products/maceta.jpg","oferta":false}
 ]

@@ -4,16 +4,12 @@
 }
 
 .catalogo__grilla {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+  display: flex;
+  flex-wrap: wrap;
   gap: 1.5rem;
 }
 
-.catalogo__estado {
-  color: var(--tinta-suave);
-}
-
-.catalogo__estado--error {
-  color: #a32424;
-  font-weight: 600;
+.catalogo__grilla > .item {
+  flex: 1 1 240px;
+  max-width: 340px;
 }

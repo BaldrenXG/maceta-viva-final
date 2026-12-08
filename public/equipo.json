@@ -1,0 +1,20 @@
+[
+  {
+    "orden": 1,
+    "nombre": "Lucas Gómez",
+    "rol": "Fundador del proyecto",
+    "foto": "/Images/Team/lucas.jpg"
+  },
+  {
+    "orden": 2,
+    "nombre": "Ana Pérez",
+    "rol": "Desarrolladora frontend",
+    "foto": "/Images/Team/ana.jpg"
+  },
+  {
+    "orden": 3,
+    "nombre": "Sofía Díaz",
+    "rol": "Atención al cliente",
+    "foto": "/Images/Team/laura.jpg"
+  }
+]

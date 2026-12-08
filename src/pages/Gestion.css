@@ -1,0 +1,78 @@
+.gestion h1 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  margin-bottom: 1.5rem;
+}
+
+.gestion h2 {
+  font-size: 1.3rem;
+  margin-bottom: 1rem;
+}
+
+.gestion__columnas {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  gap: 2rem;
+}
+
+.gestion__columnas > * {
+  flex: 1 1 340px;
+}
+
+.gestion__tabla {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.gestion__fila {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  padding: 0.6rem 0;
+  border-bottom: 1px solid var(--borde);
+}
+
+.gestion__fila img {
+  width: 48px;
+  height: 48px;
+  border-radius: 8px;
+  object-fit: cover;
+}
+
+.gestion__info {
+  display: flex;
+  flex-direction: column;
+  flex: 1 1 150px;
+}
+
+.gestion__info span {
+  font-size: 0.9rem;
+  color: var(--tinta-suave);
+}
+
+.gestion__acciones {
+  display: flex;
+  gap: 0.5rem;
+}
+
+.gestion__acciones button,
+.gestion__boton {
+  padding: 0.4rem 0.8rem;
+  border: 1px solid var(--borde);
+  border-radius: 8px;
+  background: var(--superficie);
+  font: inherit;
+  cursor: pointer;
+}
+
+.gestion__acciones .gestion__eliminar {
+  border-color: #a32424;
+  color: #a32424;
+}
+
+.gestion__acciones .gestion__eliminar:hover {
+  background: #a32424;
+  color: #fff;
+}

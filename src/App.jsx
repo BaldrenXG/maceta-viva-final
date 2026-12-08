@@ -1,40 +1,26 @@
-import { useState } from 'react'
+import { Route, Routes } from 'react-router-dom'
 import Layout from './components/Layout/Layout'
 import ItemListContainer from './components/Item/ItemListContainer'
 import Cart from './components/Cart/Cart'
+import ProtectedRoute from './components/ProtectedRoute'
+import Nosotros from './pages/Nosotros'
+import Login from './pages/Login'
+import Gestion from './pages/Gestion'
+import Perfil from './pages/Perfil'
 
 function App() {
-  const [carrito, setCarrito] = useState([])
-
-  const agregarAlCarrito = (nuevo) => {
-    const existente = carrito.find((p) => p.id === nuevo.id)
-
-    if (existente) {
-      // Si ya estaba, sumamos la cantidad sin pasar el stock
-      setCarrito(
-        carrito.map((p) =>
-          p.id === nuevo.id
-            ? { ...p, cantidad: Math.min(p.cantidad + nuevo.cantidad, nuevo.stock) }
-            : p,
-        ),
-      )
-    } else {
-      setCarrito([...carrito, nuevo])
-    }
-  }
-
-  const quitarDelCarrito = (id) => {
-    setCarrito(carrito.filter((p) => p.id !== id))
-  }
-
-  const vaciarCarrito = () => setCarrito([])
-
-  const cantidadTotal = carrito.reduce((acc, p) => acc + p.cantidad, 0)
-
   return (
-    <Layout cantidadCarrito={cantidadTotal}>
-      <ItemListContainer titulo="Nuestras plantas y macetas" onAgregar={agregarAlCarrito} />
-      <Cart carrito={carrito} onQuitar={quitarDelCarrito} onVaciar={vaciarCarrito} />
+    <Layout>
+      <Routes>
+        <Route path="/" element={<ItemListContainer key="ofertas" titulo="Productos en oferta" soloOfertas />} />
+        <Route path="/productos" element={<ItemListContainer key="todos" titulo="Nuestras plantas y macetas" />} />
+        <Route path="/carrito" element={<Cart />} />
+        <Route path="/nosotros" element={<Nosotros />} />
+        <Route path="/login" element={<Login />} />
+        <Route path="/gestion" element={<ProtectedRoute><Gestion /></ProtectedRoute>} />
+        <Route path="/perfil" element={<ProtectedRoute><Perfil /></ProtectedRoute>} />
+        <Route path="*" element={<p className="estado">Página no encontrada.</p>} />
+      </Routes>
     </Layout>
   )
 }

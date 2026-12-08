@@ -1,11 +1,10 @@
 .cart {
   max-width: 700px;
-  margin: 3.5rem auto 0;
+  margin: 0 auto;
   padding: 1.5rem;
   background: var(--superficie);
   border: 1px solid var(--borde);
   border-radius: 14px;
-  scroll-margin-top: 4rem; /* evita que el nav fijo tape el título al saltar */
 }
 
 .cart__titulo {

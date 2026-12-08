@@ -1,61 +1,40 @@
 import { useEffect, useState } from 'react'
+import { collection, getDocs, query, where } from 'firebase/firestore'
+import { db } from '../../firebase/config'
 import Item from './Item'
-import FormularioProducto from './FormularioProducto'
 import './ItemListContainer.css'
 
-function ItemListContainer({ titulo, onAgregar }) {
+function ItemListContainer({ titulo, soloOfertas = false }) {
   const [productos, setProductos] = useState([])
   const [cargando, setCargando] = useState(true)
   const [error, setError] = useState(null)
 
-  const agregarProducto = (nuevo) => {
-    if (productos.some((p) => p.id === nuevo.id)) {
-      return 'Ya existe un producto con ese Id.'
-    }
-    setProductos([...productos, nuevo])
-    return null
-  }
-
   useEffect(() => {
-    fetch('/productos.json')
-      .then((respuesta) => {
-        if (!respuesta.ok) {
-          throw new Error('No pudimos cargar el catálogo. Probá recargar la página.')
-        }
-        return respuesta.json()
-      })
-      .then((datos) => setProductos(datos))
-      .catch((err) => setError(err.message))
+    const productosRef = collection(db, 'productos')
+    const consulta = soloOfertas ? query(productosRef, where('oferta', '==', true)) : productosRef
+
+    getDocs(consulta)
+      .then((snap) => setProductos(snap.docs.map((d) => ({ id: d.id, ...d.data() }))))
+      .catch(() => setError('No pudimos cargar el catálogo. Probá recargar la página.'))
       .finally(() => setCargando(false))
-  }, [])
+  }, [soloOfertas])
 
   return (
-    <section className="catalogo" id="productos">
+    <section className="catalogo">
       <h1 className="catalogo__titulo">{titulo}</h1>
 
-      {cargando && <p className="catalogo__estado">Cargando productos…</p>}
-      {error && <p className="catalogo__estado catalogo__estado--error">{error}</p>}
+      {cargando && <p className="estado">Cargando productos…</p>}
+      {error && <p className="estado estado--error">{error}</p>}
+      {!cargando && !error && productos.length === 0 && (
+        <p className="estado">No hay productos para mostrar.</p>
+      )}
 
       {!cargando && !error && (
-        <>
-          <div className="catalogo__grilla">
-            {productos.map((producto) => (
-              <Item
-                key={producto.id}
-                id={producto.id}
-                nombre={producto.nombre}
-                categoria={producto.categoria}
-                descripcion={producto.descripcion}
-                precio={producto.precio}
-                stock={producto.stock}
-                imagen={producto.imagen}
-                onAgregar={onAgregar}
-              />
-            ))}
-          </div>
-
-          <FormularioProducto onGuardar={agregarProducto} />
-        </>
+        <div className="catalogo__grilla">
+          {productos.map((producto) => (
+            <Item key={producto.id} {...producto} />
+          ))}
+        </div>
       )}
     </section>
   )

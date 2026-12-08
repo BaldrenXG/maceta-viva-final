@@ -3,7 +3,7 @@
   flex-direction: column;
   gap: 0.9rem;
   max-width: 440px;
-  margin: 3.5rem auto 0;
+  margin: 0 auto;
   padding: 1.5rem;
   background: var(--superficie);
   border: 1px solid var(--borde);
@@ -22,14 +22,16 @@
   font-size: 0.95rem;
 }
 
-.formulario__campo input {
+.formulario__campo input,
+.formulario__campo textarea {
   padding: 0.55rem 0.7rem;
   border: 1px solid var(--borde);
   border-radius: 8px;
   font: inherit;
 }
 
-.formulario__campo input:focus-visible {
+.formulario__campo input:focus-visible,
+.formulario__campo textarea:focus-visible {
   outline: 3px solid var(--acento);
   outline-offset: 1px;
 }
@@ -53,4 +55,25 @@
 
 .formulario__boton:hover {
   filter: brightness(1.1);
+}
+
+.formulario__check {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-size: 0.95rem;
+}
+
+.formulario__link {
+  border: 0;
+  background: none;
+  color: var(--acento);
+  font: inherit;
+  text-decoration: underline;
+  cursor: pointer;
+}
+
+.formulario__boton:disabled {
+  opacity: 0.6;
+  cursor: not-allowed;
 }

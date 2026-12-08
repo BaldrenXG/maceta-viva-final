@@ -1,0 +1,49 @@
+.nosotros h1 {
+  font-size: clamp(1.75rem, 4vw, 2.5rem);
+  margin-bottom: 1rem;
+}
+
+.nosotros h2 {
+  font-size: 1.4rem;
+  margin: 2rem 0 1rem;
+}
+
+.nosotros__intro {
+  max-width: 60ch;
+  color: var(--tinta-suave);
+}
+
+.nosotros__cards {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+.team-card {
+  flex: 1 1 180px;
+  max-width: 260px;
+  background: var(--superficie);
+  border: 1px solid var(--borde);
+  border-radius: 12px;
+  padding: 1.1rem;
+  text-align: center;
+}
+
+.team-card__foto {
+  display: block;
+  width: 110px;
+  height: 110px;
+  margin: 0 auto 0.75rem;
+  border-radius: 50%;
+  object-fit: cover;
+}
+
+.team-card__name {
+  font-size: 1.05rem;
+}
+
+.team-card__role {
+  margin: 0.2rem 0 0;
+  font-size: 0.9rem;
+  color: var(--tinta-suave);
+}

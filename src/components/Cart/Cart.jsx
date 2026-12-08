@@ -1,3 +1,5 @@
+import { Link } from 'react-router-dom'
+import { useCarrito } from '../../context/CarritoContext'
 import './Cart.css'
 
 const formatear = (numero) =>
@@ -7,15 +9,16 @@ const formatear = (numero) =>
     maximumFractionDigits: 0,
   })
 
-function Cart({ carrito, onQuitar, onVaciar }) {
+function Cart() {
+  const { carrito, quitarDelCarrito, vaciarCarrito } = useCarrito()
   const total = carrito.reduce((acc, p) => acc + p.precio * p.cantidad, 0)
 
   return (
-    <section className="cart" id="carrito">
-      <h2 className="cart__titulo">Tu carrito</h2>
+    <section className="cart">
+      <h1 className="cart__titulo">Tu carrito</h1>
 
       {carrito.length === 0 ? (
-        <p className="cart__vacio">Todavía no agregaste productos.</p>
+        <p className="cart__vacio">Todavía no agregaste productos. <Link to="/productos">Ver productos</Link></p>
       ) : (
         <>
           <ul className="cart__lista">
@@ -32,7 +35,7 @@ function Cart({ carrito, onQuitar, onVaciar }) {
                 <button
                   type="button"
                   className="cart__quitar"
-                  onClick={() => onQuitar(p.id)}
+                  onClick={() => quitarDelCarrito(p.id)}
                   aria-label={`Quitar ${p.nombre} del carrito`}
                 >
                   ✕
@@ -45,7 +48,7 @@ function Cart({ carrito, onQuitar, onVaciar }) {
             <p className="cart__total">
               Total: <strong>{formatear(total)}</strong>
             </p>
-            <button type="button" className="cart__vaciar" onClick={onVaciar}>
+            <button type="button" className="cart__vaciar" onClick={vaciarCarrito}>
               Vaciar carrito
             </button>
           </div>
