@@ -123,6 +123,7 @@ src/
 ├── context/      AuthContext y CarritoContext
 ├── firebase/     config.js (conexión a Firebase)
 ├── pages/        Gestion, Login, Nosotros, Perfil
+├── utils/        helpers.js (formato de precios y lectura de documentos)
 ├── App.jsx       Rutas
 └── main.jsx      Providers y BrowserRouter
 ```

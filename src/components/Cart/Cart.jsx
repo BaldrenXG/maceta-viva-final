@@ -1,13 +1,7 @@
 import { Link } from 'react-router-dom'
 import { useCarrito } from '../../context/CarritoContext'
+import { formatearPrecio } from '../../utils/helpers'
 import './Cart.css'
-
-const formatear = (numero) =>
-  numero.toLocaleString('es-AR', {
-    style: 'currency',
-    currency: 'ARS',
-    maximumFractionDigits: 0,
-  })
 
 function Cart() {
   const { carrito, quitarDelCarrito, vaciarCarrito } = useCarrito()
@@ -28,10 +22,10 @@ function Cart() {
                 <div className="cart__info">
                   <h3 className="cart__nombre">{p.nombre}</h3>
                   <p className="cart__detalle">
-                    {p.cantidad} × {formatear(p.precio)}
+                    {p.cantidad} × {formatearPrecio(p.precio)}
                   </p>
                 </div>
-                <p className="cart__subtotal">{formatear(p.precio * p.cantidad)}</p>
+                <p className="cart__subtotal">{formatearPrecio(p.precio * p.cantidad)}</p>
                 <button
                   type="button"
                   className="cart__quitar"
@@ -46,7 +40,7 @@ function Cart() {
 
           <div className="cart__pie">
             <p className="cart__total">
-              Total: <strong>{formatear(total)}</strong>
+              Total: <strong>{formatearPrecio(total)}</strong>
             </p>
             <button type="button" className="cart__vaciar" onClick={vaciarCarrito}>
               Vaciar carrito

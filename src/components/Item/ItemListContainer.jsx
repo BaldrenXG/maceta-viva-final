@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { collection, getDocs, query, where } from 'firebase/firestore'
 import { db } from '../../firebase/config'
+import { docsConId } from '../../utils/helpers'
 import Item from './Item'
 import './ItemListContainer.css'
 
@@ -14,7 +15,7 @@ function ItemListContainer({ titulo, soloOfertas = false }) {
     const consulta = soloOfertas ? query(productosRef, where('oferta', '==', true)) : productosRef
 
     getDocs(consulta)
-      .then((snap) => setProductos(snap.docs.map((d) => ({ id: d.id, ...d.data() }))))
+      .then((snap) => setProductos(docsConId(snap)))
       .catch(() => setError('No pudimos cargar el catálogo. Probá recargar la página.'))
       .finally(() => setCargando(false))
   }, [soloOfertas])

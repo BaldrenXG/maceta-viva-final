@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { addDoc, collection, deleteDoc, doc, getDocs } from 'firebase/firestore'
 import { db } from '../../firebase/config'
+import { docsConId } from '../../utils/helpers'
 import './Cupones.css'
 
 function Cupones() {
@@ -12,7 +13,7 @@ function Cupones() {
 
   useEffect(() => {
     getDocs(collection(db, 'cupones'))
-      .then((snap) => setCupones(snap.docs.map((d) => ({ id: d.id, ...d.data() }))))
+      .then((snap) => setCupones(docsConId(snap)))
       .catch(() => setError('No pudimos cargar los cupones.'))
       .finally(() => setCargando(false))
   }, [])

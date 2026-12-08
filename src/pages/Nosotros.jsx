@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { collection, getDocs, orderBy, query } from 'firebase/firestore'
 import { db } from '../firebase/config'
+import { docsConId } from '../utils/helpers'
 import TeamCard from '../components/Nosotros/TeamCard'
 import './Nosotros.css'
 
@@ -11,7 +12,7 @@ function Nosotros() {
 
   useEffect(() => {
     getDocs(query(collection(db, 'equipo'), orderBy('orden')))
-      .then((snap) => setEquipo(snap.docs.map((d) => ({ id: d.id, ...d.data() }))))
+      .then((snap) => setEquipo(docsConId(snap)))
       .catch(() => setError('No pudimos cargar el equipo. Probá recargar la página.'))
       .finally(() => setCargando(false))
   }, [])

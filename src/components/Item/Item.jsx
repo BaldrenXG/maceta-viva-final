@@ -1,17 +1,12 @@
 import { useState } from 'react'
 import { useCarrito } from '../../context/CarritoContext'
+import { formatearPrecio } from '../../utils/helpers'
 import './Item.css'
 
 function Item({ id, nombre, categoria, descripcion, precio, imagen, stock, oferta }) {
   const { agregarAlCarrito } = useCarrito()
   const [cantidad, setCantidad] = useState(1)
   const [mensaje, setMensaje] = useState('')
-
-  const precioFormateado = precio.toLocaleString('es-AR', {
-    style: 'currency',
-    currency: 'ARS',
-    maximumFractionDigits: 0,
-  })
 
   const sumar = () => {
     if (cantidad < stock) setCantidad(cantidad + 1)
@@ -37,7 +32,7 @@ function Item({ id, nombre, categoria, descripcion, precio, imagen, stock, ofert
         </p>
         <h2 className="item__nombre">{nombre}</h2>
         <p className="item__descripcion">{descripcion}</p>
-        <p className="item__precio">{precioFormateado}</p>
+        <p className="item__precio">{formatearPrecio(precio)}</p>
         <p className="item__stock">Stock: {stock}</p>
 
         <div className="item__cantidad">

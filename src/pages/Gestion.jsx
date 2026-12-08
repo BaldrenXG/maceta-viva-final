@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react'
 import { addDoc, collection, deleteDoc, doc, getDocs } from 'firebase/firestore'
 import { db } from '../firebase/config'
+import { docsConId, formatearPrecio } from '../utils/helpers'
 import FormularioProducto from '../components/Item/FormularioProducto'
 import Cupones from '../components/Cupones/Cupones'
 import './Gestion.css'
@@ -25,7 +26,7 @@ function Gestion() {
   // Solo hace setState dentro de los callbacks; quien la llama pone cargando en true si hace falta
   const cargarProductos = () =>
     getDocs(collection(db, 'productos'))
-      .then((snap) => setProductos(snap.docs.map((d) => ({ id: d.id, ...d.data() }))))
+      .then((snap) => setProductos(docsConId(snap)))
       .catch(() => setError('No pudimos cargar los productos.'))
       .finally(() => setCargando(false))
 
@@ -88,7 +89,7 @@ function Gestion() {
                   <div className="gestion__info">
                     <strong>{p.nombre}</strong>
                     <span>
-                      ${p.precio.toLocaleString('es-AR')} · Stock {p.stock}
+                      {formatearPrecio(p.precio)} · Stock {p.stock}
                       {p.oferta && ' · En oferta'}
                     </span>
                   </div>
